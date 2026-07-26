@@ -1,27 +1,38 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "5"
+# ///
 # MAGIC %md
 # MAGIC # 06 - Insights de marketing
 # MAGIC
 # MAGIC Este notebook convierte las predicciones y features en recomendaciones simples para negocio.
 
-from pathlib import Path
+# COMMAND ----------
 
-from src.features import build_feature_dataset
-from src.insights import generate_marketing_insights
-from src.ingestion import ingest_to_bronze
-from src.data_generation import generate_synthetic_data
-from src.transform import build_silver_tables
+# MAGIC %py
+# MAGIC
+# MAGIC from pathlib import Path
+# MAGIC
+# MAGIC from src.features import build_feature_dataset
+# MAGIC from src.insights import generate_marketing_insights
+# MAGIC from src.ingestion import ingest_to_bronze
+# MAGIC from src.data_generation import generate_synthetic_data
+# MAGIC from src.transform import build_silver_tables
+# MAGIC
+# MAGIC base_dir = Path("../data")
+# MAGIC raw_dir = base_dir / "raw"
+# MAGIC bronze_dir = base_dir / "bronze"
+# MAGIC silver_dir = base_dir / "silver"
+# MAGIC features_dir = base_dir / "features"
+# MAGIC insights_dir = base_dir / "insights"
+# MAGIC
 
-base_dir = Path("../data")
-raw_dir = base_dir / "raw"
-bronze_dir = base_dir / "bronze"
-silver_dir = base_dir / "silver"
-features_dir = base_dir / "features"
-insights_dir = base_dir / "insights"
+# COMMAND ----------
 
-generate_synthetic_data(output_dir=raw_dir, seed=11)
-ingest_to_bronze(raw_dir, bronze_dir)
-build_silver_tables(bronze_dir, silver_dir)
-feature_df = build_feature_dataset(silver_dir, features_dir)
-insights = generate_marketing_insights(feature_df, output_dir=insights_dir)
-print(insights.head().to_string(index=False))
+# MAGIC %py
+# MAGIC feature_df = build_feature_dataset(silver_dir, features_dir)
+# MAGIC
+# MAGIC insights = generate_marketing_insights(feature_df, output_dir=insights_dir)
+# MAGIC print(insights.head().to_string(index=False))
+# MAGIC print(insights.head().to_string(index=False))

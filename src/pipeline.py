@@ -7,7 +7,7 @@ from src.features import build_feature_dataset
 from src.ingestion import ingest_to_bronze
 from src.train import train_model
 from src.transform import build_silver_tables
-
+from src.insights import generate_marketing_insights
 
 def run_pipeline(base_dir: str | Path | None = None) -> dict[str, object]:
     """Run the full MVP marketing insight workflow."""
@@ -22,11 +22,12 @@ def run_pipeline(base_dir: str | Path | None = None) -> dict[str, object]:
     features_dir = base_dir / "features"
     model_dir = base_dir / "model"
 
-    generate_synthetic_data(output_dir=raw_dir, seed=11)
-    ingest_to_bronze(raw_dir, bronze_dir)
-    build_silver_tables(bronze_dir, silver_dir)
+    #generate_synthetic_data(output_dir=raw_dir, seed=11)
+    #ingest_to_bronze(raw_dir, bronze_dir)
+    #build_silver_tables(bronze_dir, silver_dir)
     features_df = build_feature_dataset(silver_dir, features_dir)
-    metrics = train_model(features_df, model_dir=model_dir, experiment_name="marketing-engagement")
+    metrics = train_model(features_df, model_dir=model_dir, experiment_name="marketing-engagement 2")
+    insights = generate_marketing_insights(feature_df, output_dir=insights_dir)
 
     return {
         "features_path": str(features_dir / "customer_features.csv"),

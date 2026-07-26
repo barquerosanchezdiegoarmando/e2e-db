@@ -1,8 +1,14 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "5"
+# ///
 # MAGIC %md
 # MAGIC # 04 - Features gold
 # MAGIC
 # MAGIC Este notebook construye el dataset gold y el target de negocio.
+
+# COMMAND ----------
 
 from pathlib import Path
 
