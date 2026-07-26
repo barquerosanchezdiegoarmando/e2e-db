@@ -1,0 +1,17 @@
+{
+  "feature_columns": [
+    "age",
+    "segment",
+    "region",
+    "signup_channel",
+    "total_spend",
+    "order_count",
+    "avg_order_value",
+    "open_rate",
+    "click_rate",
+    "session_count",
+    "avg_session_duration",
+    "engagement_score"
+  ],
+  "target": "target"
+}
